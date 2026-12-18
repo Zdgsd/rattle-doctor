@@ -95,3 +95,19 @@ summary
   runnable, with warnings — see ! rows above.
 
 === STEP 6: build AnTT (cargo build --release -p antt) ===
+   Compiling antt-tactics v0.0.0 (/root/rattle/antt/crates/antt-tactics)
+   Compiling antt-cli v0.0.0 (/root/rattle/antt/crates/antt-cli)
+    Finished `release` profile [optimized] target(s) in 11m 42s
+
+real	11m49.034s
+user	15m46.280s
+sys	0m22.752s
+
+=== STEP 7: first-run smoke — antt check on the primer toy ===
+docs/primer/src/Toy.antt: 28 declaration(s) admitted, 0 rejected, 0 with holes; nothing from the cache (7 imported module(s) elaborated)
+antt exit=0
+
+=== STEP 7b: musl target for the pinned toolchain (antt/rust-toolchain.toml pins nightly-2026-08-15) ===
+info: downloading component rust-std
+
+=== STEP 8: bootstrap the compiler (README: 4–6 h on 12 cores; this box has 8) ===

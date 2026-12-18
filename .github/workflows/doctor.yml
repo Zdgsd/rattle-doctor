@@ -27,3 +27,14 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/anthropics/rattle "$RUNNER_TEMP/rattle" || true   # exit 128 = issue #42's checkout failure; the doctor reports it
           ./rattle-doctor "$RUNNER_TEMP/rattle"
+
+      - name: Debug — what does status show after a failed checkout?
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP/rattle" || exit 0
+          echo "porcelain head:"; git status --porcelain | head -3
+          echo "porcelain count: $(git status --porcelain | wc -l)"
+          echo "status codes:"; git status --porcelain | cut -c1-2 | sort | uniq -c | head -5
+          echo "worktree file count: $(find . -path ./.git -prune -o -type f -print 2>/dev/null | wc -l)"
