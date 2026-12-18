@@ -1,0 +1,26 @@
+name: doctor
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  doctor:
+    name: doctor (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Environment doctor
+        shell: bash
+        run: ./rattle-doctor
+
+      - name: Clone rattle, then repo-mode doctor
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/anthropics/rattle "$RUNNER_TEMP/rattle"
+          ./rattle-doctor "$RUNNER_TEMP/rattle"

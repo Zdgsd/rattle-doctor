@@ -33,13 +33,15 @@ WSL branch: DETECTED
 WSL2 branch: OK (prints: environment: WSL2)
 
 === STEP 2: install rustup + musl target ===
-bash: line 2: /root/.cargo/bin/rustup: Permission denied
-bash: line 2: /root/.cargo/bin/rustup: Permission denied
+info: downloading component rust-std
+info:rustup 1.29.4 (373310ae7 2026-12-15)
+ This is the version for the rustup toolchain manager, not the rustc compiler.
+info: the currently active `rustc` version is `rustc 1.100.1 (20ddd0171 2026-11-25)`
 
 === STEP 3: install bazelisk ===
-2026/12/18 23:26:49 Downloading https://releases.bazel.build/9.4.0/release/bazel-9.4.0-linux-x86_64...
-2026/12/18 23:26:49 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
-2026/12/18 23:26:49 could not run Bazel: could not exec Bazel: permission denied
+2026/12/18 23:29:03 Downloading https://releases.bazel.build/9.4.0/release/bazel-9.4.0-linux-x86_64...
+2026/12/18 23:29:04 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
+bazel 9.4.0
 
 === STEP 4: doctor re-run (toolchain rows should flip to ok) ===
 rattle-doctor v0.1.1 — Rattle readiness check
@@ -49,8 +51,7 @@ Repo under test: <none — environment only>
   ✓ architecture: x86_64 (Rattle's target)
   ✓ bash: 5.1.16 (bootstrap.sh needs >= 4.4)
   ✓ coreutils: 8.32 (>= 8.31)
-  ✗ rustup: not found
-    → curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ✓ rustup: musl target x86_64-unknown-linux-musl installed
   ✓ bazelisk found (honours .bazelversion automatically)
   ! lean toolchain: not found — optional, only needed for x86-model/
     → curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
@@ -59,8 +60,8 @@ Repo under test: <none — environment only>
   ✓ memory: 144G (README benchmarks use 32 GiB)
 
 summary
-  5 ok, 2 warn, 1 fail
-  hard failures — fix the ✗ rows above, then rerun.
+  6 ok, 2 warn, 0 fail
+  runnable, with warnings — see ! rows above.
 
 === STEP 5: clone + repo-mode doctor ===
 3237c1496 Initial release
@@ -72,8 +73,7 @@ Repo under test: /root/rattle
   ✓ architecture: x86_64 (Rattle's target)
   ✓ bash: 5.1.16 (bootstrap.sh needs >= 4.4)
   ✓ coreutils: 8.32 (>= 8.31)
-  ✗ rustup: not found
-    → curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ✓ rustup: musl target x86_64-unknown-linux-musl installed
   ✓ bazelisk found (honours .bazelversion automatically)
   ! lean toolchain: not found — optional, only needed for x86-model/
     → curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
@@ -91,69 +91,7 @@ repo: /root/rattle
   · compiler not bootstrapped yet — ./bootstrap.sh takes 4–6 h (12 cores / 32 GiB); fast path once you have any compiler: ./bootstrap.sh build/rattle (~45 min)
 
 summary
-  7 ok, 3 warn, 1 fail
-  hard failures — fix the ✗ rows above, then rerun.
+  8 ok, 3 warn, 0 fail
+  runnable, with warnings — see ! rows above.
 
 === STEP 6: build AnTT (cargo build --release -p antt) ===
-bash: line 2: /root/.cargo/bin/cargo: Permission denied
-
-real	0m0.001s
-user	0m0.002s
-sys	0m0.000s
-
-=== STEP 7: first-run smoke — antt check on the primer toy ===
-bash: line 2: ./target/release/antt: No such file or directory
-antt exit=127
-
-=== STEP 7b: musl target for the pinned toolchain (antt/rust-toolchain.toml pins nightly-2026-08-15) ===
-bash: line 1: /root/.cargo/bin/rustup: Permission denied
-
-=== STEP 8: bootstrap the compiler (README: 4–6 h on 12 cores; this box has 8) ===
-
-real	0m0.001s
-user	0m0.001s
-sys	0m0.000s
-bootstrap-exit=126
-bash: line 2: ./bootstrap.sh: Permission denied
-
-=== STEP 8b: bazel first example — //examples/exprc/cli (needs build/rattle from STEP 8) ===
-2026/12/18 23:27:13 Downloading https://releases.bazel.build/9.3.1/release/bazel-9.3.1-linux-x86_64...
-2026/12/18 23:27:14 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
-2026/12/18 23:27:14 could not run Bazel: could not exec Bazel: permission denied
-
-real	0m0.363s
-user	0m0.129s
-sys	0m0.169s
-bash: line 3: bazel-bin/examples/exprc/cli/cli: No such file or directory
-
-=== STEP 9: final doctor, repo mode ===
-rattle-doctor v0.1.1 — Rattle readiness check
-
-Repo under test: /root/rattle
-  · environment: native Linux
-  ✓ architecture: x86_64 (Rattle's target)
-  ✓ bash: 5.1.16 (bootstrap.sh needs >= 4.4)
-  ✓ coreutils: 8.32 (>= 8.31)
-  ✗ rustup: not found
-    → curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-  ✓ bazelisk found (honours .bazelversion automatically)
-  ! lean toolchain: not found — optional, only needed for x86-model/
-    → curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
-  ! disk: 78G free — tests want ~100G, bootstrap adds more
-    → free space or point BAZEL/ANTT caches elsewhere
-  ✓ memory: 144G (README benchmarks use 32 GiB)
-
-repo: /root/rattle
-  ✓ checkout on tmpfs filesystem (fast path for git + bazel)
-  · no .gitattributes yet (PR #40 open — pins *.antt + antt-project.json to LF)
-  ✓ sampled .antt files are LF-clean
-  ! paths Windows can't create: antt/crates/antt-refiner/src/con.rs antt/mathlib/third_party/mathlib/src/Names/Con.antt antt/port/cubical/overrides/Cubical.Hits.Pushout.Properties/pushout_iso*.antt 
-    → fine on ext4/WSL2 — only blocks a Git-for-Windows checkout (issue #42)
-  · antt not built yet — cd antt && cargo build --release -p antt (then rerun doctor)
-  · compiler not bootstrapped yet — ./bootstrap.sh takes 4–6 h (12 cores / 32 GiB); fast path once you have any compiler: ./bootstrap.sh build/rattle (~45 min)
-
-summary
-  7 ok, 3 warn, 1 fail
-  hard failures — fix the ✗ rows above, then rerun.
-
-=== RIG-DONE 2026-12-18T23:27:15Z ===

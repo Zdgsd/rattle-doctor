@@ -8,7 +8,7 @@
 # Exit code: 0 = no hard failures, 1 = at least one failure.
 set -u
 
-VERSION="0.1.1"
+VERSION="0.1.2"
 REPO="${1:-${RATTLE_SRC:-}}"
 
 if [ -t 1 ]; then
@@ -142,6 +142,13 @@ if [ -n "$REPO" ]; then
                  "move the checkout to ext4: git clone https://github.com/anthropics/rattle ~/rattle" ;;
       *) ok "checkout on $fstype filesystem (fast path for git + bazel)" ;;
     esac
+
+    # issue #42 symptom: files git couldn't create show as deleted in status
+    deleted=$(git -C "$REPO" status --porcelain 2>/dev/null | grep -c '^ D')
+    if [ "$deleted" -gt 0 ]; then
+      warn "$deleted file(s) show as deleted — this checkout couldn't create them" \
+           "git -C '$REPO' status --porcelain | grep '^ D' to see which (issue #42: reserved names like CON, or '*' in filenames)"
+    fi
 
     # issue #19: CRLF damage in .antt files
     crlf=$(git -C "$REPO" config core.autocrlf 2>/dev/null)
