@@ -1,5 +1,7 @@
 # rattle-doctor
 
+![doctor](https://github.com/Zdgsd/rattle-doctor/actions/workflows/doctor.yml/badge.svg)
+
 **Can your machine run [Anthropic's Rattle](https://github.com/anthropics/rattle)?** Find out before a six-hour bootstrap tells you.
 
 One bash script. No dependencies beyond coreutils. Inspects only — every finding comes with the exact command that fixes it, and nothing is ever written to your git config.
@@ -81,6 +83,8 @@ Exit codes: `0` = runnable (possibly with warnings), `1` = hard failures. CI-fri
 
 ## Status
 
-**v0.1.0.** An unofficial companion — not an Anthropic project, not a port. Rattle itself is a research preview: *not maintained, not accepting contributions, not for production*. This just tries to be one of the people who makes it easier to use.
+**v0.1.6.** An unofficial companion — not an Anthropic project, not a port. Rattle itself is a research preview: *not maintained, not accepting contributions, not for production*. This just tries to be one of the people who makes it easier to use.
+
+Every push runs the doctor on `ubuntu-latest`, `windows-latest` and `macos-latest` (see Actions) — the Windows job reproduces [issue #42](https://github.com/anthropics/rattle/issues/42)'s failed checkout and [issue #19](https://github.com/anthropics/rattle/issues/19)'s CRLF trap on real Git for Windows, and the macOS job exercises the ARM64 row. The transcripts are the proof the docs are honest.
 
 Apache-2.0, like the repo it serves.
