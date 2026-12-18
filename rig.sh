@@ -16,7 +16,7 @@ docker rm -f rattle-rig >/dev/null 2>&1
 # --tmpfs /root:*** RAM-disk (80G). The persistent disk has 3.8G free (97% used,
 # mostly ~/models at 73G, which the live llama.cpp container mounts). 144G of RAM
 # lets the full bootstrap run without touching disk. A real WSL2 box uses ext4.
-docker run -d --name rattle-rig --net=host --tmpfs /root:size=80G ubuntu:22.04 sleep infinity >/dev/null || { echo "docker run failed" | tee -a "$LOG"; exit 1; }
+docker run -d --name rattle-rig --net=host --tmpfs /root:exec,size=80G ubuntu:22.04 sleep infinity >/dev/null || { echo "docker run failed" | tee -a "$LOG"; exit 1; }
 log "STEP 0: fresh ubuntu:22.04 container 'rattle-rig' (--net=host, --tmpfs /root:*** RAM-disk)"
 ex 'head -2 /etc/os-release; uname -r; df -h / | tail -1'
 
