@@ -28,7 +28,6 @@ memory=24GB
 ```sh
 # Rust — bootstrap stage 0 (AnTT) is built with Cargo, targeting musl
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-rustup target add x86_64-unknown-linux-musl
 
 # Bazel — the repo pins 9.3.1 via .bazelversion; bazelisk honours that automatically
 npm i -g @bazel/bazelisk
@@ -45,6 +44,14 @@ rattle-doctor    # every row should be ✓ before you continue
 ```sh
 git clone https://github.com/anthropics/rattle ~/rattle
 ```
+
+Then add the musl target **from inside `antt/`**:
+
+```sh
+cd ~/rattle/antt && rustup target add x86_64-unknown-linux-musl
+```
+
+The repo pins a toolchain in `antt/rust-toolchain.toml`, and `rustup target add` installs into whichever toolchain is active where you run it. From the home dir you'd add it to the default toolchain, the pinned one would still lack it, and bootstrap stage 0 would die with `can't find crate for std`. This is the README's own instruction (`cd ../antt && rustup target add ...`); the rig learned it the hard way.
 
 Why ext4: the 9p filesystem under `/mnt/c` is slow for git and bazel, and Windows name rules leak into the checkout — `con.rs` (reserved `CON`), `pushout_iso*.antt` (`*`), symlinks ([issue #42](https://github.com/anthropics/rattle/issues/42)). On ext4 all of it is moot. `rattle-doctor ~/rattle` verifies.
 

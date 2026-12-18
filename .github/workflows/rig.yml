@@ -1,0 +1,21 @@
+name: rig
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  rig:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: run the full rig (fresh container, end to end)
+        run: ./rig.sh
+
+      - name: upload the transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: rig-log
+          path: rig-log.txt

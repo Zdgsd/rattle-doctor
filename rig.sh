@@ -1,4 +1,5 @@
 #!/bin/bash
+# shellcheck disable=SC2016  # rig.sh passes single-quoted commands to docker exec verbatim; no expansion wanted
 # rig.sh — build the test machine (fresh ubuntu:22.04 container) and run the
 # full first-run sequence: doctor on a bare box -> toolchain install -> doctor
 # re-run -> clone -> repo-mode doctor -> build AnTT -> antt check -> bazel example.
