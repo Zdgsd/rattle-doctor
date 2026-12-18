@@ -9,18 +9,26 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ## [Unreleased]
 
+(nothing pending — add here when you change something)
+
+## [0.1.1] - 2026-12-18
+
 ### Added
 
-- `ci.yml` — syntax gate, doctor smoke test, and shellcheck on every push/PR.
-- `rig.yml` — full container rig run on a nightly schedule and manual dispatch.
-- Repo topics, `v0.1.0` tag, and a release with the script attached as an asset.
+- CI: `ci.yml` gates every push and PR (bash syntax, doctor smoke test,
+  shellcheck); `rig.yml` runs the full container rig nightly and on demand.
+- Repo topics, and a `v0.1.1` release with the script attached as an asset.
+- README "Help wanted" section: run it, transcribe, translate, fix.
 
 ### Changed
 
-- README: "Help wanted" section — run it, transcribe, translate, fix.
-- `rig-log.txt`: complete end-to-end rig transcript, including the first-run
-  smoke finding (`antt check` on a native-extensions fixture needs
-  `"native-extensions": ["nat"]` or `--allow-native-ext nat`).
+- Smoke test uses the documented primer path; the setup guide uses a real
+  bazel target; the first-run transcript comes from a full rig run in a
+  fresh ubuntu:22.04 container.
+- The musl-target hint now says to add the target from inside `antt/`
+  (the pinned toolchain); the doctor finds rustup in `~/.cargo/bin`.
+- `rig.sh` runs with `--net=host` (the bridge container could not reach the
+  mesh DNS resolver — a sandbox artifact, noted for the transcript).
 
 ## [0.1.0] - 2026-12-18
 
@@ -38,5 +46,6 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
   `docs/first-run.md`.
 - `PLAN.md` — research notes and the five-phase plan.
 
-[Unreleased]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Zdgsd/rattle-doctor/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Zdgsd/rattle-doctor/releases/tag/v0.1.0

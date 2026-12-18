@@ -13,8 +13,11 @@ ex()  { docker exec rattle-rig bash -c "$1" 2>&1 | tee -a "$LOG"; }
 docker rm -f rattle-rig >/dev/null 2>&1
 # --net=host: the bridge container could not reach the mesh DNS resolver
 # (100.121.56.7) — an artifact of this sandbox, not of WSL2. Noted for the transcript.
-docker run -d --name rattle-rig --net=host ubuntu:22.04 sleep infinity >/dev/null || { echo "docker run failed" | tee -a "$LOG"; exit 1; }
-log "STEP 0: fresh ubuntu:22.04 container 'rattle-rig' (--net=host, see header comment)"
+# --tmpfs /root:*** RAM-disk (80G). The persistent disk has 3.8G free (97% used,
+# mostly ~/models at 73G, which the live llama.cpp container mounts). 144G of RAM
+# lets the full bootstrap run without touching disk. A real WSL2 box uses ext4.
+docker run -d --name rattle-rig --net=host --tmpfs /root:size=80G ubuntu:22.04 sleep infinity >/dev/null || { echo "docker run failed" | tee -a "$LOG"; exit 1; }
+log "STEP 0: fresh ubuntu:22.04 container 'rattle-rig' (--net=host, --tmpfs /root:*** RAM-disk)"
 ex 'head -2 /etc/os-release; uname -r; df -h / | tail -1'
 
 log "STEP 1: doctor on the fresh machine (expect fail rows)"
@@ -54,7 +57,15 @@ log "STEP 7: first-run smoke — antt check on the primer toy"
 ex '. "$HOME/.cargo/env"; cd /root/rattle/antt
 ./target/release/antt check --allow-holes docs/primer/src/Toy.antt; echo "antt exit=$?"'
 
-log "STEP 8: bazel first example — //examples/exprc/cli (long: toolchain download + first build)"
+log "STEP 7b: musl target for the pinned toolchain (antt/rust-toolchain.toml pins nightly-2026-08-15)"
+ex '. "$HOME/.cargo/env"; cd /root/rattle/antt && rustup target add x86_64-unknown-linux-musl 2>&1 | tail -1'
+
+log "STEP 8: bootstrap the compiler (README: 4–6 h on 12 cores; this box has 8)"
+ex '. "$HOME/.cargo/env"; cd /root/rattle/rattle
+time ./bootstrap.sh > /tmp/bootstrap-out.txt 2>&1; echo "bootstrap-exit=$?"
+tail -8 /tmp/bootstrap-out.txt'
+
+log "STEP 8b: bazel first example — //examples/exprc/cli (needs build/rattle from STEP 8)"
 ex '. "$HOME/.cargo/env"; cd /root/rattle/rattle
 time bazel build //examples/exprc/cli 2>&1 | tail -8
 echo "1 2 add 7 mul neg" | bazel-bin/examples/exprc/cli/cli'
