@@ -1,6 +1,8 @@
 # Rattle WSL — Research & Plan
 _Drafted Dec 18, 2026 (UTC). All claims below verified live unless marked._
 
+**Decisions (Dec 18):** repo = [`github.com/Zdgsd/rattle-doctor`](https://github.com/Zdgsd/rattle-doctor) — tool name doubles as project name. Auth = `gh` device flow as **Zdgsd** (scopes: repo, read:org, workflow; auto-refreshing). Phase 0 GitHub leg done: comments on [#42](https://github.com/anthropics/rattle/issues/42#issuecomment-7855629747) and [#19](https://github.com/anthropics/rattle/issues/19#issuecomment-7855630060), +1 on PR #40.
+
 ## 1. The wave (verified)
 
 | Signal | State |
@@ -87,7 +89,7 @@ Output: `pass/warn/fail` per line with the exact fix command. **Inspect, don't m
 
 ## 5. Phases
 
-- **Phase 0 — ride the wave (today, needs creds):** comment on issue #42 (ext4/WSL2 avoids all three blockers) + issue #19 (support PR #40); optional X/Reddit post with the one-line thesis.
+- **Phase 0 — ride the wave:** ✓ done Dec 18 — #42 comment (ext4/WSL2 escape hatch), #19 comment (+1 PR #40, minimal-pin argument, symlink trap), 👍 on PR #40. Social posting (X/Reddit) still undecided.
 - **Phase 1 — doctor v0:** write `rattle-doctor`, test here (Ubuntu 22.04 ≈ WSL2 shape), self-check against `~/rattle-src`, README.
 - **Phase 2 — guide + first run:** setup guide, first-run transcript, troubleshooting page. Verify WSL2 bazel quirks empirically on a real Windows box when possible.
 - **Phase 3 — demo + publish:** terminal demo, publish repo, link from HN thread / Reddit / X, daily star+issue watch.
