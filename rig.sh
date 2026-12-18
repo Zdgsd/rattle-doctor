@@ -53,9 +53,10 @@ log "STEP 7: first-run smoke — antt check on the primer toy"
 ex '. "$HOME/.cargo/env"; cd /root/rattle/antt
 ./target/release/antt check --allow-holes docs/primer/src/Toy.antt; echo "antt exit=$?"'
 
-log "STEP 8: bazel first example — //examples:exprc.dev (long: toolchain download + first build)"
+log "STEP 8: bazel first example — //examples/exprc/cli (long: toolchain download + first build)"
 ex '. "$HOME/.cargo/env"; cd /root/rattle/rattle
-time bazel run //examples:exprc.dev 2>&1 | tail -30'
+time bazel build //examples/exprc/cli 2>&1 | tail -8
+echo "1 2 add 7 mul neg" | bazel-bin/examples/exprc/cli/cli'
 
 log "STEP 9: final doctor, repo mode"
 docker exec rattle-rig rattle-doctor /root/rattle 2>&1 | tee -a "$LOG"

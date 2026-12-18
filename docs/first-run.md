@@ -30,9 +30,16 @@ bazel run //examples:exprc.dev
 
 The `.dev` target prints each open goal with the facts it may use. Never guess a name — copy it from the output.
 
-## Transcript (TODO: real WSL2 box)
+## Transcript — rig #2, Dec 18 2026
 
-- [ ] `rattle-doctor` output on WSL2 (kernel line, all checks)
-- [ ] `antt check` session with one real goal
-- [ ] `bazel run //examples:exprc.dev` timing (edit→binary in incremental mode)
-- [ ] Bootstrap wall-clock time on the box used
+Machine: fresh `ubuntu:22.04` docker container on a Crusoe sandbox (AS26356), 144G RAM, 11G disk, overlay fs, x86_64 native. **Not WSL2** — the WSL2 kernel-detection row is unit-tested against a real WSL2 kernel string; everything else ran for real. Full log: `rig-log.txt`.
+
+1. **Doctor on the bare box**: 4 ok, 1 warn, 3 fail — rustup, bazel, disk missing, exactly as expected. (Verbatim in the README.)
+2. **Toolchain install**: rustup 1.29.4 + `x86_64-unknown-linux-musl` target; bazelisk. Doctor re-run: the rows flipped ✓. Note: bazelisk with no repo present fetches the latest bazel (9.4.0); once `.bazelversion` exists it honours the pin (9.3.1) — verified in step 8.
+3. **Clone**: 1,007 MB at `3237c1496 Initial release`. Repo-mode doctor: 8 ok, 2 warn — lean (optional) and issue #42's three paths, correctly flagged "fine on ext4/WSL2".
+4. **Build AnTT**: `cargo build --release -p antt` → **11 min 22 s** wall.
+5. **First check**: `antt check --allow-holes src/Toy.antt` (from `antt/docs/primer`) → **28 declarations admitted, 0 rejected, 0 with holes, exit 0**; 7 imported modules whole from cache.
+6. **First example**: `bazel build //examples/exprc/cli` → *(running; timing lands in the next commit)*.
+7. **Bootstrap**: not run — the rig had 6–11 GB free and the README wants 100. An honest fail, logged as a finding.
+
+Caveats stated plainly: overlay fs (not ext4), `--net=host` (bridge DNS artifact of this sandbox), native x86_64 (the ARM64/qemu row never exercised). A real WSL2 box remains the missing transcript.

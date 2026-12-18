@@ -72,6 +72,13 @@ Exit codes: `0` = runnable (possibly with warnings), `1` = hard failures. CI-fri
 - [docs/first-run.md](docs/first-run.md) — minimal AnTT check + example walkthrough *(transcript lands with a real WSL2 run)*
 - [PLAN.md](PLAN.md) — research notes and roadmap
 
+## Help wanted
+
+- **Run it.** `./rattle-doctor ~/rattle` and paste the output into [issue #1](https://github.com/Zdgsd/rattle-doctor/issues/1). WSL2 boxes, especially ARM64, especially under 32 GiB of RAM.
+- **Transcribe.** Real-machine transcripts become docs. Yours included.
+- **Translate.** The docs are English-only; a Chinese-speaking community is already asking ([anthropics/rattle#10](https://github.com/anthropics/rattle/issues/10)).
+- **Fix.** A wrong ✓ or a missing ✗ is a bug. Open an issue.
+
 ## Status
 
 **v0.1.0.** An unofficial companion — not an Anthropic project, not a port. Rattle itself is a research preview: *not maintained, not accepting contributions, not for production*. This just tries to be one of the people who makes it easier to use.

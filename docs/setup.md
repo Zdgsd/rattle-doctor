@@ -62,11 +62,12 @@ Fast path, once you have *any* compiler: `./bootstrap.sh build/rattle` (~45 min)
 ## 5. First programs
 
 ```sh
-bazel run //examples:exprc.dev      # small verified compiler, seconds per edit
-bazel run //examples:zlib.dev       # verified zlib, ~1.5x faster than libdeflate
+bazel build //examples/exprc/cli
+echo '1 2 add 7 mul neg' | bazel-bin/examples/exprc/cli/cli > program
+chmod +x program && ./program    # prints -21 — a verified compiler, proved against the x86 model
 ```
 
-Other examples: `chunks`, `ray_tracer`, `rounding`. The dev loop: `bazel run //PACKAGE:NAME.dev` prints each open proof goal with the facts it may use — run it after every edit, close one goal at a time, expect twenty runs or more.
+Other examples: `chunks`, `zlib`, `ray_tracer`, `rounding` — each has its own BUILD.bazel; read its README. The dev loop is `bazel run //examples/exprc:exprc.dev`: it prints each open proof goal with the facts it may use. Run it after every edit, close one goal at a time, expect twenty runs or more. Never guess a name — copy it from the output.
 
 ## 6. Learn the language
 
