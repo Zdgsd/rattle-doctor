@@ -1,0 +1,139 @@
+
+=== STEP 0: fresh ubuntu:22.04 container 'rattle-rig' ===
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+5.15.0-208-generic
+overlay         124G  114G   11G  92% /
+
+=== STEP 1: doctor on the fresh machine (expect fail rows) ===
+installed
+rattle-doctor v0.1.0 — Rattle readiness check
+
+Repo under test: <none — environment only>
+  · environment: native Linux
+  ✓ architecture: x86_64 (Rattle's target)
+  ✓ bash: 5.1.16 (bootstrap.sh needs >= 4.4)
+  ✓ coreutils: 8.32 (>= 8.31)
+  ✗ rustup: not found
+    → curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ✗ bazel: not found (repo pins 9.3.1 via .bazelversion)
+    → install bazelisk (npm i -g @bazel/bazelisk / go install github.com/bazelbuild/bazelisk) or bazel 9.3.1
+  ! lean toolchain: not found — optional, only needed for x86-model/
+    → curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+  ✗ disk: 11G free — too little for bootstrap + tests
+    → free space (>= 100G recommended)
+  ✓ memory: 144G (README benchmarks use 32 GiB)
+
+summary
+  4 ok, 1 warn, 3 fail
+  hard failures — fix the ✗ rows above, then rerun.
+
+=== STEP 1b: WSL2-detection unit test (real WSL2 kernel string) ===
+WSL branch: DETECTED
+WSL2 branch: OK (prints: environment: WSL2)
+
+=== STEP 2: install rustup + musl target ===
+bash: line 1: curl: command not found
+bash: line 2: /root/.cargo/env: No such file or directory
+bash: line 2: rustup: command not found
+bash: line 2: rustup: command not found
+
+=== STEP 3: install bazelisk ===
+bash: line 1: curl: command not found
+chmod: cannot access '/usr/local/bin/bazelisk': No such file or directory
+bash: line 2: bazelisk: command not found
+
+=== STEP 4: doctor re-run (toolchain rows should flip to ok) ===
+rattle-doctor v0.1.0 — Rattle readiness check
+
+Repo under test: <none — environment only>
+  · environment: native Linux
+  ✓ architecture: x86_64 (Rattle's target)
+  ✓ bash: 5.1.16 (bootstrap.sh needs >= 4.4)
+  ✓ coreutils: 8.32 (>= 8.31)
+  ✗ rustup: not found
+    → curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ✗ bazel: not found (repo pins 9.3.1 via .bazelversion)
+    → install bazelisk (npm i -g @bazel/bazelisk / go install github.com/bazelbuild/bazelisk) or bazel 9.3.1
+  ! lean toolchain: not found — optional, only needed for x86-model/
+    → curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+  ✗ disk: 11G free — too little for bootstrap + tests
+    → free space (>= 100G recommended)
+  ✓ memory: 144G (README benchmarks use 32 GiB)
+
+summary
+  4 ok, 1 warn, 3 fail
+  hard failures — fix the ✗ rows above, then rerun.
+
+=== STEP 5: clone + repo-mode doctor ===
+bash: line 1: git: command not found
+bash: line 2: cd: /root/rattle: No such file or directory
+rattle-doctor v0.1.0 — Rattle readiness check
+
+Repo under test: /root/rattle
+  · environment: native Linux
+  ✓ architecture: x86_64 (Rattle's target)
+  ✓ bash: 5.1.16 (bootstrap.sh needs >= 4.4)
+  ✓ coreutils: 8.32 (>= 8.31)
+  ✗ rustup: not found
+    → curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ✗ bazel: not found (repo pins 9.3.1 via .bazelversion)
+    → install bazelisk (npm i -g @bazel/bazelisk / go install github.com/bazelbuild/bazelisk) or bazel 9.3.1
+  ! lean toolchain: not found — optional, only needed for x86-model/
+    → curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+  ✗ disk: 11G free — too little for bootstrap + tests
+    → free space (>= 100G recommended)
+  ✓ memory: 144G (README benchmarks use 32 GiB)
+
+repo: /root/rattle
+  ✗ not a git checkout (no .git)
+
+summary
+  4 ok, 1 warn, 4 fail
+  hard failures — fix the ✗ rows above, then rerun.
+
+=== STEP 6: build AnTT (cargo build --release -p antt) ===
+bash: line 1: /root/.cargo/env: No such file or directory
+bash: line 2: cd: /root/rattle/antt: No such file or directory
+
+=== STEP 7: first-run smoke — antt check on the primer toy ===
+bash: line 1: /root/.cargo/env: No such file or directory
+bash: line 1: cd: /root/rattle/antt: No such file or directory
+bash: line 2: ./target/release/antt: No such file or directory
+antt exit=127
+
+=== STEP 8: bazel first example — //examples:exprc.dev (long: toolchain download + first build) ===
+bash: line 1: /root/.cargo/env: No such file or directory
+bash: line 1: cd: /root/rattle/rattle: No such file or directory
+bash: line 2: bazel: command not found
+
+real	0m0.001s
+user	0m0.001s
+sys	0m0.001s
+
+=== STEP 9: final doctor, repo mode ===
+rattle-doctor v0.1.0 — Rattle readiness check
+
+Repo under test: /root/rattle
+  · environment: native Linux
+  ✓ architecture: x86_64 (Rattle's target)
+  ✓ bash: 5.1.16 (bootstrap.sh needs >= 4.4)
+  ✓ coreutils: 8.32 (>= 8.31)
+  ✗ rustup: not found
+    → curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  ✗ bazel: not found (repo pins 9.3.1 via .bazelversion)
+    → install bazelisk (npm i -g @bazel/bazelisk / go install github.com/bazelbuild/bazelisk) or bazel 9.3.1
+  ! lean toolchain: not found — optional, only needed for x86-model/
+    → curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh
+  ✗ disk: 11G free — too little for bootstrap + tests
+    → free space (>= 100G recommended)
+  ✓ memory: 144G (README benchmarks use 32 GiB)
+
+repo: /root/rattle
+  ✗ not a git checkout (no .git)
+
+summary
+  4 ok, 1 warn, 4 fail
+  hard failures — fix the ✗ rows above, then rerun.
+
+=== RIG-DONE 2026-12-18T23:00:20Z ===

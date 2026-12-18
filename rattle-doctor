@@ -66,8 +66,11 @@ elif [ -n "$cu" ]; then fail "coreutils: $cu — bootstrap.sh needs >= 8.31" "up
 else fail "coreutils: not found"; fi
 
 # ---------------------------------------------------------------- toolchain
-if command -v rustup >/dev/null 2>&1; then
-  if rustup target list --installed 2>/dev/null | grep -q '^x86_64-unknown-linux-musl$'; then
+# rustup lives in ~/.cargo/bin, which a fresh non-login shell may not have on PATH
+RUSTUP=$(command -v rustup 2>/dev/null || true)
+[ -z "$RUSTUP" ] && [ -x "$HOME/.cargo/bin/rustup" ] && RUSTUP="$HOME/.cargo/bin/rustup"
+if [ -n "$RUSTUP" ]; then
+  if "$RUSTUP" target list --installed 2>/dev/null | grep -q '^x86_64-unknown-linux-musl$'; then
     ok "rustup: musl target x86_64-unknown-linux-musl installed"
   else
     warn "rustup: musl target missing (stage 0 of bootstrap needs it)" \
