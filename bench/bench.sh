@@ -57,7 +57,7 @@ if [ "$QUICK" != "--quick" ]; then
 fi
 
 # 3. incremental rebuild — the edit->binary loop a daily user lives in
-RS=$(find "$RATTLE_SRC/antt" -name '*.rs' | head -1)
+RS=$(find "$RATTLE_SRC/antt" -name '*.rs' -not -path '*/target/*' | head -1)
 if [ -n "$RS" ]; then
   touch "$RS"
   t0=$(now)

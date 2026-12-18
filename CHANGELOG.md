@@ -9,7 +9,13 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ## [Unreleased]
 
-(nothing pending — add here when you change something)
+### Added
+
+- `bench/bench.sh` — golden benchmark v0: doctor runtime, AnTT cold build,
+  incremental rebuild, one proof-check on the primer toy. Rows append to
+  `bench/results.md`; the canonical baseline lives in `bench/GOLDEN.md`.
+- Research lab opened at `rattle-fame/research-lab/` — experiment records
+  (E001 bench baseline in progress), running log, charter.
 
 ## [0.1.1] - 2026-12-18
 
