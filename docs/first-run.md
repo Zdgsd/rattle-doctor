@@ -43,3 +43,9 @@ Machine: fresh `ubuntu:22.04` docker container on a Crusoe sandbox (AS26356), 14
 7. **Bootstrap**: launch #1 died at Stage 0 in 0.012 s — `env: 'cargo': No such file or directory`. Cause: the rig command forgot to source `~/.cargo/env`, so `build_antt`'s `env -C ../antt cargo build` found no cargo. A rig-script bug, not a repo one; relaunched with the env sourced and the exit code captured before the pipe (the first run's `bootstrap-exit=0` was `tail`'s status, not bootstrap's). The rig had 4.4 GB free against a README that wants 100 — if it dies on disk, that death is itself a transcript finding.
 
 Caveats stated plainly: overlay fs (not ext4), `--net=host` (bridge DNS artifact of this sandbox), native x86_64 (the ARM64/qemu row never exercised). A real WSL2 box remains the missing transcript.
+
+## Dogfood results (Phase B, Dec 18 2026)
+
+- **/mnt path check**: verified in a container — a checkout under `/mnt/fake` fires the 9p warning ("move the checkout to ext4"). On WSL2, `/mnt/c` is the real 9p.
+- **ARM64 row**: analyst-verified only. This sandbox's binfmt_misc has no qemu-aarch64 entry, so an arm64 container cannot exec here; the macOS CI runner (arm64) exercises the arch row on every push instead.
+- **Memory row**: WSL2-native behavior. Docker's `/proc/meminfo` shows host RAM regardless of cgroup limits, so the < 32 GiB warning cannot fire inside a container; on WSL2 the kernel honors `.wslconfig` and the row fires there.
