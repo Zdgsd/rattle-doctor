@@ -39,7 +39,7 @@ Machine: fresh `ubuntu:22.04` docker container on a Crusoe sandbox (AS26356), 14
 3. **Clone**: 1,007 MB at `3237c1496 Initial release`. Repo-mode doctor: 8 ok, 2 warn — lean (optional) and issue #42's three paths, correctly flagged "fine on ext4/WSL2".
 4. **Build AnTT**: `cargo build --release -p antt` → **11 min 22 s** wall.
 5. **First check**: `antt check --allow-holes src/Toy.antt` (from `antt/docs/primer`) → **28 declarations admitted, 0 rejected, 0 with holes, exit 0**; 7 imported modules whole from cache.
-6. **First example**: `bazel build //examples/exprc/cli` → *(running; timing lands in the next commit)*.
-7. **Bootstrap**: not run — the rig had 6–11 GB free and the README wants 100. An honest fail, logged as a finding.
+6. **First example**: `bazel build //examples/exprc/cli` → **failed in 12 s, correctly**: `genrule //:bootstrapped failed: missing input file '//:build/rattle'`. The examples depend on the bootstrapped compiler; run `./bootstrap.sh` first (AGENTS.md says to check for `build/rattle` before starting). Bootstrap is now running on the rig; its timing lands with it.
+7. **Bootstrap**: running (started after the exprc failure proved the dependency). The rig had 6–11 GB free and the README wants 100 — if it dies on disk, that death is itself a transcript finding.
 
 Caveats stated plainly: overlay fs (not ext4), `--net=host` (bridge DNS artifact of this sandbox), native x86_64 (the ARM64/qemu row never exercised). A real WSL2 box remains the missing transcript.

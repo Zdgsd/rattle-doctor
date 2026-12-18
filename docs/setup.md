@@ -61,6 +61,8 @@ Fast path, once you have *any* compiler: `./bootstrap.sh build/rattle` (~45 min)
 
 ## 5. First programs
 
+The examples depend on the bootstrapped compiler (`build/rattle`), which is why section 4 comes first. Bazel says so explicitly: without it, `//:bootstrapped` fails with `missing input file '//:build/rattle'`.
+
 ```sh
 bazel build //examples/exprc/cli
 echo '1 2 add 7 mul neg' | bazel-bin/examples/exprc/cli/cli > program
