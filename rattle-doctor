@@ -60,18 +60,25 @@ if ge "$bv" "4.4"; then ok "bash: $bv (bootstrap.sh needs >= 4.4)"
 else fail "bash: $bv — bootstrap.sh needs >= 4.4" "use a newer distro release (bash 4.4 = Ubuntu 16.10+)"
 fi
 
-# GNU coreutils >= 8.31 for bootstrap.sh. The first CI run parsed "0.10" out of
-# a non-GNU cksum first line, so parse the "GNU coreutils) X.Y" pattern
-# explicitly, fall back to gcksum (brew), and warn — not fail — when the
-# version cannot be determined.
+# GNU coreutils >= 8.31 for bootstrap.sh. Two version worlds share the name:
+# GNU ("coreutils) 8.32") and uutils, the Rust rewrite ("coreutils) 0.10",
+# which is what GitHub's ubuntu runners ship). Compare GNU versions against
+# 8.31, give uutils its own honest warn, and warn — not fail — when the
+# version cannot be parsed at all.
 cu_line=$(cksum --version 2>/dev/null | head -1)
-cu=$(printf '%s\n' "$cu_line" | grep -oE 'GNU coreutils\) [0-9]+\.[0-9]+' | grep -oE '[0-9]+\.[0-9]+' | head -1)
+cu=$(printf '%s\n' "$cu_line" | grep -oE 'coreutils\) [0-9]+\.[0-9]+' | grep -oE '[0-9]+\.[0-9]+' | head -1)
 if [ -z "$cu" ] && command -v gcksum >/dev/null 2>&1; then
   cu=$(gcksum --version 2>/dev/null | head -1 | grep -oE '[0-9]+\.[0-9]+' | head -1)
 fi
-if [ -n "$cu" ] && ge "$cu" "8.31"; then ok "coreutils: $cu (>= 8.31)"
-elif [ -n "$cu" ]; then fail "coreutils: $cu — bootstrap.sh needs >= 8.31" "update coreutils"
-else warn "coreutils: version unknown (${cu_line:-cksum not found})" "bootstrap.sh needs GNU coreutils >= 8.31; on macOS: brew install coreutils"
+if [ -n "$cu" ] && [ "${cu%%.*}" != "0" ] && ge "$cu" "8.31"; then
+  ok "coreutils: $cu (>= 8.31)"
+elif [ -n "$cu" ] && [ "${cu%%.*}" = "0" ]; then
+  warn "coreutils: uutils $cu (the Rust rewrite) — bootstrap.sh names GNU coreutils >= 8.31; uutils aims for GNU compatibility, but the version scales differ" \
+       "if ./bootstrap.sh complains about a tool, install GNU coreutils (apt install coreutils)"
+elif [ -n "$cu" ]; then
+  fail "coreutils: $cu — bootstrap.sh needs >= 8.31" "update coreutils"
+else
+  warn "coreutils: version unknown (${cu_line:-cksum not found})" "bootstrap.sh needs GNU coreutils >= 8.31; on macOS: brew install coreutils"
 fi
 
 # ---------------------------------------------------------------- toolchain
