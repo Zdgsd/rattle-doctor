@@ -11,6 +11,10 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ### Fixed
 
+- The AnTT proof harness no longer swallows checker failures. It records the exact process exit code in the ledger and returns it after writing the ledger. The ledger explicitly warns that --allow-holes success is not proof completion. A fake-checker regression test runs in CI.
+
+### Fixed
+
 - install.sh now verifies the antt download against the release's
   antt.sha256 asset and refuses to install a mismatch (the checksum was
   decoration before). Reported in anthropics/rattle#181 by @kulijarno.
