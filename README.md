@@ -1,6 +1,6 @@
 # rattle-doctor
 
-![doctor](https://github.com/Zdgsd/rattle-doctor/actions/workflows/doctor.yml/badge.svg)
+![doctor](https://github.com/Zdgsd/rattle-doctor/actions/workflows/doctor.yml/badge.svg) [![CI](https://github.com/Zdgsd/rattle-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/Zdgsd/rattle-doctor/actions/workflows/ci.yml)
 
 **Can your machine run [Anthropic's Rattle](https://github.com/anthropics/rattle)?** Find out before a six-hour bootstrap tells you.
 
