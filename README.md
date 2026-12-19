@@ -83,6 +83,10 @@ beside it.
 | Reserved names, `*` paths, dangling symlinks | issue #42 |
 | First-run smoke: `antt check --allow-holes` on a fixture | the antt skill's loop |
 
+## Reproductions
+
+- **[qedrattlers](https://qedrattlers.xyz)** ([github.com/qedrattlers](https://github.com/qedrattlers)) — a published checker binary, a pinned toolchain, one command from AnTT program to verdict, and a differential harness against the built ELF. It built its checker bootstrap on the [antt-v0.0.0 release](https://github.com/Zdgsd/rattle-doctor/releases/tag/antt-v0.0.0): 2,646 declarations admitted on percolator-antt in ~98 s.
+
 ## Docs
 
 - [docs/setup.md](docs/setup.md) — reproducible install: `wsl --install` → toolchain → clone on ext4 → bootstrap → first programs
