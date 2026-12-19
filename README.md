@@ -88,6 +88,7 @@ beside it.
 - [docs/setup.md](docs/setup.md) — reproducible install: `wsl --install` → toolchain → clone on ext4 → bootstrap → first programs
 - [docs/troubleshooting.md](docs/troubleshooting.md) — real failures mapped to their issues
 - [docs/first-run.md](docs/first-run.md) — minimal AnTT check + example walkthrough *(transcript lands with a real WSL2 run)*
+- [docs/agent-harness.md](docs/agent-harness.md) — the proof loop that doesn't compact context (issue #31)
 - [PLAN.md](PLAN.md) — research notes and roadmap
 
 ## Help wanted

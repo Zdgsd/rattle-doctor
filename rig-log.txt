@@ -1,4 +1,12 @@
 
+=== STEP 8b: bazel first example — //examples/exprc/cli (needs build/rattle from STEP 8) ===
+OCI runtime exec failed: exec failed: unable to start container process: error executing setns process: exit status 1; runc init error(s): nsexec-1[120312]: failed to open /proc/78499/ns/ipc: No such file or directory; nsexec-0[120310]: failed to sync with stage-1: next state (got 0 of 4 bytes)
+
+=== STEP 9: final doctor, repo mode ===
+OCI runtime exec failed: exec failed: unable to start container process: error executing setns process: exit status 1; runc init error(s): nsexec-1[120342]: failed to open /proc/78499/ns/ipc: No such file or directory; nsexec-0[120341]: failed to sync with stage-1: next state (got 0 of 4 bytes)
+
+=== RIG-DONE 2026-12-19T02:08:47Z ===
+
 === STEP 0: fresh ubuntu:22.04 container 'rattle-rig' (--net=host, --tmpfs /root:*** RAM-disk) ===
 PRETTY_NAME="Ubuntu 22.04.5 LTS"
 NAME="Ubuntu"
@@ -39,8 +47,8 @@ info: This is the version for the rustup toolchain manager, not the rustc compil
 info: the currently active `rustc` version is `rustc 1.100.1 (20ddd0171 2026-11-25)`
 
 === STEP 3: install bazelisk ===
-2026/12/19 01:49:15 Downloading https://releases.bazel.build/9.4.0/release/bazel-9.4.0-linux-x86_64...
-2026/12/19 01:49:15 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
+2026/12/19 02:09:21 Downloading https://releases.bazel.build/9.4.0/release/bazel-9.4.0-linux-x86_64...
+2026/12/19 02:09:22 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
 bazel 9.4.0
 
 === STEP 4: doctor re-run (toolchain rows should flip to ok) ===
@@ -95,3 +103,19 @@ summary
   runnable, with warnings — see ! rows above.
 
 === STEP 6: build AnTT (cargo build --release -p antt) ===
+   Compiling antt-tactics v0.0.0 (/root/rattle/antt/crates/antt-tactics)
+   Compiling antt-cli v0.0.0 (/root/rattle/antt/crates/antt-cli)
+    Finished `release` profile [optimized] target(s) in 12m 57s
+
+real	13m5.108s
+user	17m13.871s
+sys	0m25.787s
+
+=== STEP 7: first-run smoke — antt check on the primer toy ===
+docs/primer/src/Toy.antt: 28 declaration(s) admitted, 0 rejected, 0 with holes; nothing from the cache (7 imported module(s) elaborated)
+antt exit=0
+
+=== STEP 7b: musl target for the pinned toolchain (antt/rust-toolchain.toml pins nightly-2026-08-15) ===
+info: downloading component rust-std
+
+=== STEP 8: bootstrap the compiler (README: 4–6 h on 12 cores; this box has 8) ===

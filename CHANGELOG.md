@@ -11,6 +11,10 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ### Added
 
+- `harness/harness.sh` + `docs/agent-harness.md` — the agent proof-loop
+  harness, v0 (AnTT level): check → ledger → next action, so conversation
+  compaction costs nothing (anthropics/rattle#31). The bazel-level loop
+  (`harness.sh dev`) joins when the bootstrapped compiler lands.
 - `install.sh` — the curl-and-go installer: doctor + prebuilt AnTT into
   ~/.local/bin, compiler joins when the bootstrap lands. Tested on-host;
   the static binary verified in a bare ubuntu:22.04 container.

@@ -39,7 +39,7 @@ swtpm socket --tpm2 --tpmstate dir=/tmp/rattle-tpm --ctrl type=unixio,path="$SWT
 qemu-system-x86_64 \
   -name ratt…n2 \
   -machine q35 \
-  -cpu Max \
+  -cpu max \
   -m 8G \
   -smp 4 \
   -bios /usr/share/qemu/OVMF.fd \
