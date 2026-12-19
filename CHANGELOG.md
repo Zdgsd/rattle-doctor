@@ -9,6 +9,12 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ## [Unreleased]
 
+### Fixed
+
+- install.sh now verifies the antt download against the release's
+  antt.sha256 asset and refuses to install a mismatch (the checksum was
+  decoration before). Reported in anthropics/rattle#181 by @kulijarno.
+
 ### Changed
 
 - The doctor's Darwin rows now point at xymoxy's arm64-macos fork

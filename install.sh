@@ -25,11 +25,19 @@ echo "  rattle-doctor installed"
 # antt: static musl binary, x86_64 only
 if [ "$(uname -m)" = "x86_64" ]; then
   curl -fsSL "$BASE/antt-v0.0.0/antt" -o "$BIN_DIR/antt"
-  chmod +x "$BIN_DIR/antt"
-  if "$BIN_DIR/antt" --version >/dev/null 2>&1; then
-    echo "  antt installed: $("$BIN_DIR/antt" --version 2>/dev/null | head -1)"
+  curl -fsSL "$BASE/antt-v0.0.0/antt.sha256" -o "$BIN_DIR/antt.sha256"
+  if (cd "$BIN_DIR" && sha256sum -c antt.sha256 >/dev/null 2>&1); then
+    rm -f "$BIN_DIR/antt.sha256"
+    chmod +x "$BIN_DIR/antt"
+    if "$BIN_DIR/antt" --version >/dev/null 2>&1; then
+      echo "  antt installed: $("$BIN_DIR/antt" --version 2>/dev/null | head -1)"
+    else
+      echo "  warning: antt installed but --version failed — check the download"
+    fi
   else
-    echo "  warning: antt installed but --version failed — check the download"
+    echo "  error: antt sha256 mismatch (corrupt download); not installed" >&2
+    rm -f "$BIN_DIR/antt" "$BIN_DIR/antt.sha256"
+    exit 1
   fi
 else
   echo "  antt: skipped — the prebuilt binary is x86_64 (you are $(uname -m));"
