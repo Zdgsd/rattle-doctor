@@ -13,8 +13,7 @@ jobs:
 
       - name: bash syntax
         run: |
-          bash -n rattle-doctor
-          bash -n rig.sh
+          for f in rattle-doctor rig.sh install.sh bench/bench.sh; do bash -n "$f"; done
 
       - name: doctor runs and summarises (env mode)
         run: |
@@ -27,4 +26,4 @@ jobs:
       - name: shellcheck
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
-          shellcheck -x rattle-doctor rig.sh
+          shellcheck -x rattle-doctor rig.sh install.sh bench/bench.sh

@@ -3,11 +3,11 @@
 PRETTY_NAME="Ubuntu 22.04.5 LTS"
 NAME="Ubuntu"
 5.15.0-208-generic
-overlay         124G  114G   11G  92% /
+overlay         124G  108G   17G  87% /
 
 === STEP 1: doctor on the fresh machine (expect fail rows) ===
 base tools installed (curl, git, ca-certificates)
-rattle-doctor v0.1.1 — Rattle readiness check
+rattle-doctor v0.1.6 — Rattle readiness check
 
 Repo under test: <none — environment only>
   · environment: native Linux
@@ -34,17 +34,17 @@ WSL2 branch: OK (prints: environment: WSL2)
 
 === STEP 2: install rustup + musl target ===
 info: downloading component rust-std
-info:rustup 1.29.4 (373310ae7 2026-12-15)
- This is the version for the rustup toolchain manager, not the rustc compiler.
+rustup 1.29.4 (373310ae7 2026-12-15)
+info: This is the version for the rustup toolchain manager, not the rustc compiler.
 info: the currently active `rustc` version is `rustc 1.100.1 (20ddd0171 2026-11-25)`
 
 === STEP 3: install bazelisk ===
-2026/12/18 23:29:03 Downloading https://releases.bazel.build/9.4.0/release/bazel-9.4.0-linux-x86_64...
-2026/12/18 23:29:04 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
+2026/12/19 01:49:15 Downloading https://releases.bazel.build/9.4.0/release/bazel-9.4.0-linux-x86_64...
+2026/12/19 01:49:15 Signed by Bazel Developer (Bazel APT repository key) <bazel-dev@googlegroups.com>
 bazel 9.4.0
 
 === STEP 4: doctor re-run (toolchain rows should flip to ok) ===
-rattle-doctor v0.1.1 — Rattle readiness check
+rattle-doctor v0.1.6 — Rattle readiness check
 
 Repo under test: <none — environment only>
   · environment: native Linux
@@ -66,7 +66,7 @@ summary
 === STEP 5: clone + repo-mode doctor ===
 3237c1496 Initial release
 953M	/root/rattle
-rattle-doctor v0.1.1 — Rattle readiness check
+rattle-doctor v0.1.6 — Rattle readiness check
 
 Repo under test: /root/rattle
   · environment: native Linux
@@ -95,19 +95,3 @@ summary
   runnable, with warnings — see ! rows above.
 
 === STEP 6: build AnTT (cargo build --release -p antt) ===
-   Compiling antt-tactics v0.0.0 (/root/rattle/antt/crates/antt-tactics)
-   Compiling antt-cli v0.0.0 (/root/rattle/antt/crates/antt-cli)
-    Finished `release` profile [optimized] target(s) in 11m 42s
-
-real	11m49.034s
-user	15m46.280s
-sys	0m22.752s
-
-=== STEP 7: first-run smoke — antt check on the primer toy ===
-docs/primer/src/Toy.antt: 28 declaration(s) admitted, 0 rejected, 0 with holes; nothing from the cache (7 imported module(s) elaborated)
-antt exit=0
-
-=== STEP 7b: musl target for the pinned toolchain (antt/rust-toolchain.toml pins nightly-2026-08-15) ===
-info: downloading component rust-std
-
-=== STEP 8: bootstrap the compiler (README: 4–6 h on 12 cores; this box has 8) ===

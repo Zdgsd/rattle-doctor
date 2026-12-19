@@ -11,6 +11,11 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ### Added
 
+- `install.sh` — the curl-and-go installer: doctor + prebuilt AnTT into
+  ~/.local/bin, compiler joins when the bootstrap lands. Tested on-host;
+  the static binary verified in a bare ubuntu:22.04 container.
+- `antt.sha256` checksum asset on the antt-v0.0.0 release.
+- CI now syntax-checks and shellchecks every script in the repo.
 - Prebuilt AnTT release (`antt-v0.0.0`): the proof assistant as a static
   musl binary — curl and run, no 12-minute build. Smoke-tested: 28
   declarations admitted on the primer toy, exit 0. README carries the
