@@ -8,7 +8,7 @@
 # Exit code: 0 = no hard failures, 1 = at least one failure.
 set -u
 
-VERSION="0.1.6"
+VERSION="0.1.7"
 REPO="${1:-${RATTLE_SRC:-}}"
 
 if [ -t 1 ]; then
@@ -37,7 +37,7 @@ case "$os" in
   MINGW*|MSYS*|CYGWIN*)
     info "environment: Windows ($os via git-bash) — Rattle runs under WSL2, not natively here" ;;
   Darwin*)
-    info "environment: macOS — Rattle targets x86_64-linux; use a Linux VM (UTM, OrbStack) or emulation" ;;
+    info "environment: macOS — Rattle targets x86_64-linux; xymoxy's arm64-macos fork runs it natively (github.com/xymoxy/rattle), else use a Linux VM (UTM, OrbStack)" ;;
   Linux*)
     if grep -qi microsoft /proc/version 2>/dev/null; then
       kern=$(uname -r)
@@ -58,7 +58,7 @@ if [ "$arch" = "x86_64" ]; then
   ok "architecture: x86_64 (Rattle's target)"
 elif [ "$arch" = "aarch64" ] || [ "$arch" = "arm64" ]; then
   if [ "$os" = "Darwin" ]; then
-    warn "architecture: arm64 (Apple Silicon) — Rattle targets x86_64-linux; run inside a Linux VM" \
+    warn "architecture: arm64 (Apple Silicon) — Rattle targets x86_64-linux; xymoxy's fork runs a self-hosted arm64 build natively, else a Linux VM" \
          "UTM or OrbStack with an x86_64 Linux VM; plain emulation is slow"
   else
     warn "architecture: aarch64 — x86_64-linux binaries need qemu-user emulation (slower bootstrap)" \

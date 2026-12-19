@@ -9,6 +9,12 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ## [Unreleased]
 
+### Changed
+
+- The doctor's Darwin rows now point at xymoxy's arm64-macos fork
+  (anthropics/rattle#48): the self-hosted compiler runs natively on Apple
+  Silicon there, so "use a Linux VM" is no longer the first answer.
+
 ### Added
 
 - `harness/harness.sh` + `docs/agent-harness.md` — the agent proof-loop
