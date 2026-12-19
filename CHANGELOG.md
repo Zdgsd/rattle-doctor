@@ -11,6 +11,10 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ### Added
 
+- Prebuilt AnTT release (`antt-v0.0.0`): the proof assistant as a static
+  musl binary — curl and run, no 12-minute build. Smoke-tested: 28
+  declarations admitted on the primer toy, exit 0. README carries the
+  curl-and-run snippet.
 - `bench/bench.sh` — golden benchmark v0: doctor runtime, AnTT cold build,
   incremental rebuild, one proof-check on the primer toy. Rows append to
   `bench/results.md`; the canonical baseline lives in `bench/GOLDEN.md`.

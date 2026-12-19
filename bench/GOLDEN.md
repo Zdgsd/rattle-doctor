@@ -30,7 +30,10 @@ nobody should pay 13 minutes plus 4–6 hours just to say hello to the language.
 ### Caveats
 
 - One host, one run each (doctor measured twice: 55/63 ms). The cold build
-  has no variance figure until a second host runs it.
+  has no variance figure until a second host runs it. **Cross-check:** the
+  rig's container run (fresh ubuntu:22.04, 8 cores) measured the AnTT build
+  at 11 min 22 s — two hosts, two environments, ~12 min both times. The
+  number holds; variance within a host is still unmeasured.
 - 8 cores; more cores should shrink the cold build, and a laptop WSL2 box
   will be slower.
 - The incremental number touches one arbitrary source file. A change inside

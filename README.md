@@ -50,6 +50,18 @@ $ rattle-doctor ~/rattle     # + repo checks: checkout location, CRLF damage,
 
 Exit codes: `0` = runnable (possibly with warnings), `1` = hard failures. CI-friendly.
 
+### Try AnTT without building
+
+Building AnTT from source takes ~12 minutes on 8 cores (see
+[bench/GOLDEN.md](bench/GOLDEN.md)). The prebuilt binary skipped that for
+you — statically linked against musl, runs on any x86_64 Linux:
+
+```console
+$ curl -fsSL https://github.com/Zdgsd/rattle-doctor/releases/download/antt-v0.0.0/antt -o antt
+$ chmod +x antt && ./antt --version
+antt 0.0.0 (build src-564a4ccf...)
+```
+
 ## What it checks
 
 | Check | Source of truth |
