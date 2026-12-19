@@ -15,7 +15,59 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
   incremental rebuild, one proof-check on the primer toy. Rows append to
   `bench/results.md`; the canonical baseline lives in `bench/GOLDEN.md`.
 - Research lab opened at `rattle-fame/research-lab/` — experiment records
-  (E001 bench baseline in progress), running log, charter.
+  (E001 bench baseline, closed), running log, charter.
+- `bench/GOLDEN.md` — golden baseline 1: doctor 55–63 ms; AnTT cold build
+  12 min 51 s; incremental rebuild 76 ms; proof-check 327 ms (8-core host,
+  pinned nightly pre-fetched). E001 verdict: the first run is one slow
+  build, then everything is instant.
+- `CONTRIBUTING.md` — ways to help, ground rules, dev loop, good first issues.
+- README: live CI badge + what the CI transcripts prove.
+- First-run docs: Phase B dogfood results — the `/mnt/c` check verified on
+  a real WSL2 shape; ARM64 and memory rows marked analyst-verified.
+
+## [0.1.6] - 2026-12-18
+
+### Fixed
+
+- The checkout-total check counts from HEAD, not the index: a failed
+  Windows checkout (#42's symptom — empty index) now reads as a hard fail
+  instead of a silent pass.
+
+## [0.1.5] - 2026-12-18
+
+### Fixed
+
+- The deleted-files check matches staged deletions too (`D `, not just ` D`).
+
+## [0.1.4] - 2026-12-18
+
+### Changed
+
+- Honest OS detection (git-bash, macOS), an Apple Silicon VM hint, and a
+  #42 checkout-failure row; CI tolerates the failed Windows clone (exit 128).
+
+## [0.1.3] - 2026-12-18
+
+### Fixed
+
+- Robust coreutils parse (CI runner's non-GNU `cksum`); fail-fast off, so
+  doctor steps continue on error.
+
+### Changed
+
+- Three-way coreutils check: GNU compares, uutils warns honestly, unknown warns.
+
+## [0.1.2] - 2026-12-18
+
+### Added
+
+- Deleted-files check (#42's symptom) and a CI doctor matrix across
+  ubuntu/windows/macos; both new checks verified locally.
+
+### Fixed
+
+- `rig.sh`: the tmpfs mount needs `,exec` — docker's noexec default killed
+  every downloaded binary.
 
 ## [0.1.1] - 2026-12-18
 
@@ -52,6 +104,11 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
   `docs/first-run.md`.
 - `PLAN.md` — research notes and the five-phase plan.
 
-[Unreleased]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.5...v0.1.6
+[0.1.5]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.4...v0.1.5
+[0.1.4]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.3...v0.1.4
+[0.1.3]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/Zdgsd/rattle-doctor/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Zdgsd/rattle-doctor/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Zdgsd/rattle-doctor/releases/tag/v0.1.0
