@@ -87,6 +87,26 @@ beside it.
 
 - **[qedrattlers](https://qedrattlers.xyz)** ([github.com/qedrattlers](https://github.com/qedrattlers)) — a published checker binary, a pinned toolchain, one command from AnTT program to verdict, and a differential harness against the built ELF. It built its checker bootstrap on the [antt-v0.0.0 release](https://github.com/Zdgsd/rattle-doctor/releases/tag/antt-v0.0.0): 2,646 declarations admitted on percolator-antt in ~98 s.
 
+## macOS (Apple silicon)
+
+Rattle targets x86-64 Linux, but two native Apple silicon routes exist, and
+the doctor's CI runs `macos-latest` on every push (the macOS job exercises
+the ARM64 check row). This section collects them so macOS users land on one
+page instead of hunting three:
+
+- **[xymoxy/rattle](https://github.com/xymoxy/rattle)** — self-hosted
+  arm64-macos port of the compiler & AnTT prover: full build, byte-identical
+  fixed point, pure-Rattle Mach-O backend, prebuilt release.
+- **[jiayaoqijia/rattle-arm](https://github.com/jiayaoqijia/rattle-arm)** —
+  adds a darwin memory module, so `--process-memory` and the scripts that
+  read /proc stop being Linux-only. Its docs answer the footprint question:
+  macOS's footprint leaves out unchanged file pages and counts compressed
+  or swapped memory, so the same memory limit means different things on the
+  two platforms (antt's own library: 121 MB footprint on macOS vs 132 MB
+  VmRSS on Linux ARM, 32 MB of it file pages).
+
+The doctor itself is a bash script: it checks the machine, not the platform.
+
 ## Docs
 
 - [docs/setup.md](docs/setup.md) — reproducible install: `wsl --install` → toolchain → clone on ext4 → bootstrap → first programs
