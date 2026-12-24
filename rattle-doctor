@@ -33,8 +33,14 @@ printf '\n%s\n' "${D}Repo under test: ${REPO:-<none — environment only>}${N}"
 
 # ---------------------------------------------------------------- environment
 os=$(uname -s)
+arch=$(uname -m)
+windows_arm64=false
 case "$os" in
   MINGW*|MSYS*|CYGWIN*)
+    # An emulated shell may report x86_64 on an ARM64 host.
+    case "$arch:${PROCESSOR_ARCHITEW6432:-${PROCESSOR_ARCHITECTURE:-}}" in
+      arm64:*|aarch64:*|*:ARM64) windows_arm64=true ;;
+    esac
     info "environment: Windows ($os via git-bash) — Rattle runs under WSL2, not natively here" ;;
   Darwin*)
     info "environment: macOS — Rattle targets x86_64-linux; xymoxy's arm64-macos fork runs it natively (github.com/xymoxy/rattle), else use a Linux VM (UTM, OrbStack)" ;;
@@ -53,8 +59,10 @@ case "$os" in
     info "environment: $os (unrecognised)" ;;
 esac
 
-arch=$(uname -m)
-if [ "$arch" = "x86_64" ]; then
+if [ "$windows_arm64" = true ]; then
+  warn "architecture: Windows ARM64 — Rattle's x86_64-linux binaries need qemu-user emulation in ARM64 WSL2" \
+       "wsl.exe cat /proc/sys/fs/binfmt_misc/qemu-x86_64"
+elif [ "$arch" = "x86_64" ]; then
   ok "architecture: x86_64 (Rattle's target)"
 elif [ "$arch" = "aarch64" ] || [ "$arch" = "arm64" ]; then
   if [ "$os" = "Darwin" ]; then
