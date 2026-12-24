@@ -227,7 +227,7 @@ if [ -n "$REPO" ]; then
     antt="$REPO/antt/target/release/antt"
     primer="$REPO/antt/docs/primer/src/Toy.antt"
     if [ -x "$antt" ] && [ -f "$primer" ]; then
-      if out=$(cd "$(dirname "$primer")" && "$antt" check --allow-holes src/Toy.antt 2>&1); then
+      if out=$(cd -- "$REPO/antt" && ./target/release/antt check --allow-holes docs/primer/src/Toy.antt 2>&1); then
         ok "first-run smoke: antt checked Toy.antt, exit 0"
       else
         warn "first-run smoke: antt check on Toy.antt exited nonzero" \
