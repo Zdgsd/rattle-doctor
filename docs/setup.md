@@ -62,7 +62,7 @@ cd ~/rattle/rattle
 ./bootstrap.sh
 ```
 
-Six stages: AnTT via Cargo → a slow compiler without prover → the full compiler → a dev build → an O3 build → the last two rebuilt and compared byte for byte. 4–6 hours on 12 cores. **A healthy run can be silent for an hour** — watch `build/stage*/` grow instead of the terminal. Result: `build/rattle`.
+Six stages: AnTT via Cargo → a slow compiler without prover → the full compiler → a dev build → an O3 build → the last two rebuilt and compared byte for byte. 4–6 hours on 12 cores. **A healthy run can be silent for an hour** — [check which stage started](troubleshooting.md#bootstrap-looks-hung) before retrying. Result: `build/rattle`.
 
 Fast path, once you have *any* compiler: `./bootstrap.sh build/rattle` (~45 min). That compiler is then trusted, and no stage has a theorem covering it.
 
