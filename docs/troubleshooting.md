@@ -29,11 +29,24 @@ AnTT's step limit. Very large functions and crates can exceed it. Inside a Rattl
 
 ## Bootstrap looks hung
 
-A healthy run can be silent for an hour. Check the stages are growing:
+Read the last `Stage N` line from **this run** of [bootstrap.sh](https://github.com/anthropics/rattle/blob/3237c1496/rattle/bootstrap.sh). That stage started. It may still be running. All five stage directories exist before Stage 0.
 
-```sh
-watch -n 60 'du -sh ~/rattle/rattle/build/stage* 2>/dev/null'
-```
+- **Stage 0:** Cargo builds AnTT, then the script generates sources. If `env` couldn't find `cargo`, check `command -v cargo` in the launch shell ([first run](first-run.md)).
+- **Stages 1–3:** the bootstrap compiler, full compiler and dev build, respectively.
+- **Stages 4–5:** two optimized builds. After Stage 5 the script compares them before installing `build/rattle`. Look for `Stages 4 and 5 are equal` and a successful exit.
+
+If you piped bootstrap into `tail`, run `echo "${PIPESTATUS[0]}"` in Bash **immediately** after the pipeline. Later commands overwrite that status.
+
+A healthy run can be silent for an hour ([one WSL2 build](https://github.com/anthropics/rattle/issues/1736) took 4 h 14 min in all). For a background job, check `jobs -l` in the shell that started it. From the directory containing `bootstrap.sh`, compare `du -sh build/cargo build/stage*` a minute apart in another terminal. Stage 0 can grow `build/cargo` while every stage directory stays empty. Unchanged sizes alone don't prove a hang.
+
+**Bazel says `missing input file '//:build/rattle'`?** The example needs the compiler. Check `ls -l build/rattle` in that same directory. If bootstrap never ran, start at [setup step 4](setup.md#4-bootstrap). If it's still running, let it finish. If it failed, look for the first error in that stage. A restart clears the stage directories.
+
+## `File size limit exceeded` while checking contracts
+
+One output (for example, `core.contracts`) can hit a per-file limit even with disk space to spare. A cached build may skip that write.
+
+- **Filesystem:** run `df -h bazel-out/` in the workspace with the output symlink.
+- **Single file:** run `ulimit -f` in the Bash shell that started the server. On Linux, use the PID from `bazel info server_pid` to read `Max file size` in [`/proc/PID/limits`](https://man7.org/linux/man-pages/man5/proc_pid_limits.5.html). If Bazel starts a new server, its limits tell you nothing about the old one. If the limit is too low, use a builder that allows larger files.
 
 ## Bootstrap crawls / swaps to death
 
