@@ -9,6 +9,10 @@ suggestion — if it changes behavior, docs, or tooling, it gets a line.
 
 ## [Unreleased]
 
+### Changed
+
+- Troubleshooting now distinguishes a quiet bootstrap from a missing compiler or a per-file write limit.
+
 ### Fixed
 
 - The AnTT proof harness no longer swallows checker failures. It records the exact process exit code in the ledger and returns it after writing the ledger. The ledger explicitly warns that --allow-holes success is not proof completion. A fake-checker regression test runs in CI.
